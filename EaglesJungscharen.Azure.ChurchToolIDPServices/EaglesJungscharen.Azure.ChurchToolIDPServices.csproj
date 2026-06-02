@@ -1,0 +1,40 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>EaglesJungscharen.Azure.ChurchToolIDPServices</RootNamespace>
+    <AssemblyName>EaglesJungscharen.Azure.ChurchToolIDPServices</AssemblyName>
+
+    <!-- NuGet-Paket-Metadaten -->
+    <PackageId>EaglesJungscharen.Azure.ChurchToolIDPServices</PackageId>
+    <Version>1.0.0</Version>
+    <Authors>Eagles Jungscharen</Authors>
+    <Description>ChurchTool IDP integration middleware and services for Azure Functions (Isolated Worker) applications. Provides JWT validation, ChurchTool reference context, token provisioning and client factory.</Description>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <RepositoryUrl>https://github.com/Eagles-Jungscharen/ct-idp-middleware-functions</RepositoryUrl>
+    <PackageTags>azure;functions;churchtool;idp;middleware;oidc</PackageTags>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="..\README.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Fegmm.ChurchTools" Version="1.0.11" />
+    <PackageReference Include="GuedesPlace.AzureTools" Version="1.2.2" />
+    <PackageReference Include="Microsoft.Azure.Functions.Worker" Version="2.51.0" />
+    <PackageReference Include="Microsoft.Azure.Functions.Worker.Extensions.Http.AspNetCore" Version="2.1.0" />
+    <PackageReference Include="Microsoft.IdentityModel.JsonWebTokens" Version="8.0.1" />
+    <PackageReference Include="Microsoft.IdentityModel.Protocols.OpenIdConnect" Version="8.0.1" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="EaglesJungscharen.Azure.ChurchToolIDPServices/EaglesJungscharen.Azure.ChurchToolIDPServices.csproj" />
+  <Project Path="EaglesJungscharen.Azure.ChurchToolIDPServices.Tests/EaglesJungscharen.Azure.ChurchToolIDPServices.Tests.csproj" />
+</Solution>
