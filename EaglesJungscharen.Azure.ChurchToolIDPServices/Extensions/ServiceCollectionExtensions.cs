@@ -11,7 +11,7 @@ public static class ServiceCollectionExtensions
 {
     public const string KeyedServiceName = "ChurchToolIDPService";
 
-    public static IServiceCollection AddChurchToolIDPServices(this IServiceCollection services, string churchToolUrl, string oidcAuthorityUrl, string churchToolIDPStorageConnectionString)
+    public static IServiceCollection AddChurchToolIDPServices(this IServiceCollection services, string churchToolUrl, string oidcAuthorityUrl, string churchToolIDPStorageConnectionString, List<string>? adminGroupIds = null, Dictionary<string, string>? groupIdRoleMapping = null)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(churchToolUrl, nameof(churchToolUrl));
         ArgumentException.ThrowIfNullOrWhiteSpace(oidcAuthorityUrl, nameof(oidcAuthorityUrl));
@@ -21,6 +21,8 @@ public static class ServiceCollectionExtensions
         {
             options.ChurchToolUrl = churchToolUrl;
             options.OidcAuthorityUrl = oidcAuthorityUrl;
+            options.AdminGroups = adminGroupIds;
+            options.GroupIdRoleMapping = groupIdRoleMapping;
         });
         var extendedTableClientService = new ExtendedAzureTableClientService(churchToolIDPStorageConnectionString);
         extendedTableClientService.CreateAndRegisterTableClient<UserLoginTokens>("UserLoginTokensTable");

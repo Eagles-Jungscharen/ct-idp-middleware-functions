@@ -9,7 +9,7 @@
 
     <!-- NuGet-Paket-Metadaten -->
     <PackageId>EaglesJungscharen.Azure.ChurchToolIDPServices</PackageId>
-    <Version>1.0.0</Version>
+    <Version>1.1.0</Version>
     <Authors>Eagles Jungscharen</Authors>
     <Description>ChurchTool IDP integration middleware and services for Azure Functions (Isolated Worker) applications. Provides JWT validation, ChurchTool reference context, token provisioning and client factory.</Description>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
@@ -29,7 +29,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="Fegmm.ChurchTools" Version="1.0.11" />
+    <PackageReference Include="Fegmm.ChurchTools" Version="2.0.6" />
     <PackageReference Include="GuedesPlace.AzureTools" Version="1.2.2" />
     <PackageReference Include="Microsoft.Azure.Functions.Worker" Version="2.51.0" />
     <PackageReference Include="Microsoft.Azure.Functions.Worker.Extensions.Http.AspNetCore" Version="2.1.0" />
