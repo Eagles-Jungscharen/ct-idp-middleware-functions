@@ -5,4 +5,8 @@ public record MeDto(
     string DisplayName,
     bool IsAdmin,
     List<string> Roles,
-    ICollection<GroupDto> Groups);
+    ICollection<GroupDto> Groups,
+    string FirstName,
+    string LastName,
+    string? EMail,
+    int? ChurchToolsPersonId);

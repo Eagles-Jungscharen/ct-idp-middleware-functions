@@ -17,18 +17,32 @@ public class MeService(
 
     public async Task<MeDto> GetMeDtoAsync(ClaimsPrincipal user, string userId)
     {
-        var firstName = user.FindFirstValue("given_name") ?? userId;
-        var lastName = user.FindFirstValue("family_name") ?? "";
+        var claimFirstName = user.FindFirstValue("given_name");
+        var claimLastName = user.FindFirstValue("family_name");
         _logger.LogInformation("User Claims: UserId={UserId}, FirstName={FirstName}, LastName={LastName}",
-            userId, firstName, lastName);
-
-        var displayName = $"{firstName} {lastName}".Trim();
+            userId, claimFirstName, claimLastName);
 
         var ctClient = _clientFactory.Create();
         var whoamiResponse = await ctClient.Whoami.GetAsWhoamiGetResponseAsync();
         var whoami = whoamiResponse?.Data;
         _logger.LogInformation("CHURCHTOOL WhoAmI: UserId={UserId}, DisplayName={DisplayName}",
             whoami?.Id, whoami != null ? whoami.FirstName + " " + whoami.LastName : "N/A");
+
+        var whoamiFirstName = whoami?.FirstName;
+        var whoamiLastName = whoami?.LastName;
+        var firstName = !string.IsNullOrWhiteSpace(whoamiFirstName)
+            ? whoamiFirstName
+            : !string.IsNullOrWhiteSpace(claimFirstName)
+                ? claimFirstName
+                : userId;
+        var lastName = !string.IsNullOrWhiteSpace(whoamiLastName)
+            ? whoamiLastName
+            : (claimLastName ?? string.Empty);
+        var displayName = $"{firstName} {lastName}".Trim();
+        var email = ExtractWhoamiEmail(whoami)
+            ?? user.FindFirstValue(ClaimTypes.Email)
+            ?? user.FindFirstValue("email")
+            ?? user.FindFirstValue("preferred_username");
 
         var myGroups = await ctClient.Persons[whoami?.Id ?? 0].Groups.GetAsGroupsGetResponseAsync();
         var groups = myGroups?.Data
@@ -41,7 +55,26 @@ public class MeService(
         var isAdmin = IsUserInAdminGroup(groups);
         var roles = FindAllRoles(groups);
 
-        return new MeDto(userId, displayName, isAdmin, roles, groups);
+        return new MeDto(userId, displayName, isAdmin, roles, groups, firstName, lastName, email, whoami?.Id);
+    }
+
+    private static string? ExtractWhoamiEmail(object? whoami)
+    {
+        if (whoami is null)
+        {
+            return null;
+        }
+
+        foreach (var propertyName in new[] { "Email", "EMail", "Mail" })
+        {
+            var value = whoami.GetType().GetProperty(propertyName)?.GetValue(whoami) as string;
+            if (!string.IsNullOrWhiteSpace(value))
+            {
+                return value;
+            }
+        }
+
+        return null;
     }
 
     private bool IsUserInAdminGroup(IEnumerable<GroupDto> groups)

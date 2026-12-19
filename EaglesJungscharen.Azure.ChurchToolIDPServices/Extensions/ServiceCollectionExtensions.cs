@@ -33,9 +33,13 @@ public static class ServiceCollectionExtensions
         services.AddScoped<ChurchToolsClientFactory>();
 
         services.AddHttpClient<ChurchToolsClientFactory>(client =>
-        {
-            client.BaseAddress = new Uri($"{churchToolUrl}/api");
-        });
+            {
+                client.BaseAddress = new Uri($"{churchToolUrl}/api");
+            })
+            .ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler
+            {
+                UseCookies = false
+            });
         return services;
     }
 }

@@ -93,7 +93,7 @@ Der Bearer-Token aus dem eingehenden Request wird automatisch durch die Middlewa
 | `IChurchToolReferenceContext` | Liefert die `st_ref`-ID des eingeloggten Benutzers im aktuellen Scope. |
 | `IUserTokenProvider` | Liest das ChurchTool-Login-Token des aktuellen Benutzers aus Azure Table Storage (`UserLoginTokensTable`). |
 | `IAuthenticationProvider` | Kiota-Authentifizierungsprovider; setzt `Authorization: Login <token>` auf ausgehenden Requests. |
-| `ChurchToolsClientFactory` | Erzeugt typisierte `ChurchToolsClient`-Instanzen (Kiota-generiert) mit korrekter BaseAddress und Authentication. |
+| `ChurchToolsClientFactory` | Erzeugt typisierte `ChurchToolsClient`-Instanzen (Kiota-generiert) mit korrekter BaseAddress und Authentication. Der zugrunde liegende HttpClient-Handler arbeitet mit `UseCookies = false`. |
 
 ### Models
 
