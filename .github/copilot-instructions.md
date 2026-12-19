@@ -149,7 +149,7 @@ Registriert automatisch: `ChurchToolIDPConfig`, `ExtendedAzureTableClientService
 | `ci.yml` | Push/PR auf `main` | Restore → Build → Test → `.trx`-Artefakt hochladen |
 | `publish-nuget.yml` | Git-Tag `v*.*.*` | Restore → Build → Test → Pack → NuGet.org Push |
 
-NuGet-API-Key muss als Repository Secret `NUGET_API_KEY` hinterlegt sein.
+Für NuGet-Publishing wird Trusted Publishing über GitHub OIDC verwendet. Das Repository-Secret `NUGET_USER` enthält den NuGet-Profilnamen `EaglesJungscharen`, nicht die E-Mail-Adresse. Die Trusted-Publishing-Richtlinie muss auf nuget.org für Repository-Owner `Eagles-Jungscharen`, Repository `ct-idp-middleware-functions` und Workflow-Datei `publish-nuget.yml` eingerichtet sein.
 
 ## Bekannte Warnungen
 
